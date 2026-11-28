@@ -1,0 +1,20 @@
+name = "moderatornos-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[vars]
+# Public addresses. Both fall back to the address the request came in on.
+SITE_URL = "https://your-site.example.pages.dev"
+IMAGE_ORIGIN = "https://your-api.example.workers.dev"
+# Cloudflare Turnstile site key (public). The matching secret is TURNSTILE_SECRET.
+TURNSTILE_SITEKEY = ""
+
+[[d1_databases]]
+binding = "DB"
+database_name = "moderatornos"
+database_id = "REPLACE_WITH_D1_ID"
+
+# Discord sync and birthday reminders, shortly after midnight UTC.
+[triggers]
+crons = ["0,5,10 0 * * *"]

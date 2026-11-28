@@ -1,0 +1,1 @@
+create table if not exists birthdays(id integer primary key, name text not null, country text, day integer, month integer, year integer, person_id integer references people(id) on delete set null, created_at text, updated_at text);

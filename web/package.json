@@ -1,0 +1,46 @@
+{
+  "name": "moderatornos-cf-web",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "scripts": {
+    "dev": "vite dev --host 0.0.0.0 --port 3100",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "a11y": "node scripts/a11y.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.0",
+    "@fontsource-variable/source-serif-4": "5.3.1",
+    "@tailwindcss/vite": "4.3.3",
+    "@tanstack/react-router": "1.170.46",
+    "@tanstack/react-start": "1.169.4",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "flag-icons": "7.6.0",
+    "lucide-react": "1.66.0",
+    "radix-ui": "1.8.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "3.7.0",
+    "tailwindcss": "4.3.3"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.70.2",
+    "@types/node": "22.20.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.2.1",
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "puppeteer-core": "25.19.0",
+    "typescript": "6.0.3",
+    "vite": "8.3.5",
+    "wrangler": "4.168.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

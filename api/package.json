@@ -1,0 +1,19 @@
+{
+  "name": "moderatornos-cf-api",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node rem.test.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "hono": "^4.13.23",
+    "marked": "^18.3.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.168.0"
+  },
+  "type": "module"
+}

@@ -1,0 +1,6 @@
+# Copy to .dev.vars for `wrangler dev`. Real values stay out of git.
+APP_KEY=
+DISCORD_BOT_TOKEN=
+DISCORD_SYNC_TOKEN=
+BIRTHDAY_CHANNEL_ID=
+TURNSTILE_SECRET=

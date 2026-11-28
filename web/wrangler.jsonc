@@ -1,0 +1,11 @@
+{
+  "name": "moderatornos",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "nodejs_compat_populate_process_env"],
+  "main": "@tanstack/react-start/server-entry",
+  "vars": {
+    "API_URL": "https://your-api.example.workers.dev",
+    "SITE_URL": "https://your-site.example.pages.dev",
+    "IMAGE_ORIGINS": "https://your-api.example.workers.dev"
+  }
+}

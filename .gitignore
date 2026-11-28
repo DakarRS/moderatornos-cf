@@ -1,0 +1,9 @@
+node_modules
+dist
+pages-out
+.wrangler
+.dev.vars
+.env*
+*.zip
+# Built by editor/build.mjs
+api/src/editorjs.js

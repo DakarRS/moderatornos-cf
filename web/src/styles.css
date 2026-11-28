@@ -1,0 +1,299 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/source-serif-4/wght.css";
+@import "flag-icons/css/flag-icons.min.css";
+
+/* Dark mode follows the header button, else the system setting. A script in <head> sets the class before paint. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Accent colour: change --hue (277 indigo, 160 green, 195 teal). */
+  --hue: 152;
+  --radius: 0.5rem;
+  --background: oklch(0.975 0.006 85);
+  --foreground: oklch(0.2 0.012 85);
+  --card: oklch(0.99 0.004 85);
+  --card-foreground: oklch(0.21 0.02 265);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.02 265);
+  --primary: oklch(0.42 0.09 var(--hue));
+  --primary-foreground: oklch(0.98 0.01 var(--hue));
+  --secondary: oklch(0.94 0.01 85);
+  --secondary-foreground: oklch(0.36 0.11 var(--hue));
+  --muted: oklch(0.95 0.006 85);
+  --muted-foreground: oklch(0.45 0.015 85);
+  --accent: oklch(0.94 0.02 var(--hue));
+  --accent-foreground: oklch(0.3 0.08 var(--hue));
+  --destructive: oklch(0.58 0.22 27);
+  --border: oklch(0.87 0.01 85);
+  --input: oklch(0.84 0.01 85);
+  --ring: oklch(0.6 0.16 var(--hue));
+}
+
+:root.dark {
+  color-scheme: dark;
+  --background: oklch(0.17 0.008 85);
+  --foreground: oklch(0.96 0.004 265);
+  --card: oklch(0.21 0.009 85);
+  --card-foreground: oklch(0.96 0.004 265);
+  --popover: oklch(0.205 0.014 265);
+  --popover-foreground: oklch(0.96 0.004 265);
+  --primary: oklch(0.76 0.1 var(--hue));
+  --primary-foreground: oklch(0.17 0.03 var(--hue));
+  --secondary: oklch(0.29 0.05 var(--hue));
+  --secondary-foreground: oklch(0.88 0.05 var(--hue));
+  --muted: oklch(0.26 0.008 85);
+  --muted-foreground: oklch(0.72 0.015 265);
+  --accent: oklch(0.27 0.03 var(--hue));
+  --accent-foreground: oklch(0.92 0.03 var(--hue));
+  --destructive: oklch(0.7 0.19 22);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.6 0.13 var(--hue));
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Source Serif 4 Variable", Georgia, serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  /* Everything is sized in rem, so this one value scales the whole site with the window.
+     1.1rem on phones, growing to 1.75rem at 2560px. */
+  html {
+    font-size: max(clamp(1.1rem, 0.95rem + 0.45vw, 1.75rem), min(0.95vw, 0.27vw + 26.1px));
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Solution text comes from the API as rendered markdown. */
+.markdown {
+  @apply space-y-3 leading-relaxed;
+}
+.markdown a {
+  @apply text-primary underline underline-offset-4;
+}
+.markdown ul {
+  @apply list-disc space-y-1 pl-6;
+}
+.markdown ol {
+  @apply list-decimal space-y-1 pl-6;
+}
+.markdown code {
+  @apply rounded bg-muted px-1 py-0.5 font-mono text-[0.9em];
+}
+.markdown pre {
+  @apply overflow-x-auto rounded-lg bg-muted p-4 text-sm;
+}
+.markdown pre code {
+  @apply bg-transparent p-0;
+}
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+  @apply font-bold;
+}
+.markdown blockquote {
+  @apply border-l-4 pl-4 text-muted-foreground;
+}
+.markdown img {
+  @apply h-auto max-w-full rounded-md;
+}
+.markdown .mnimg {
+  @apply mx-auto my-4 block max-w-full;
+}
+.markdown .mnimg.s-s {
+  width: 33%;
+}
+.markdown .mnimg.s-m {
+  width: 60%;
+}
+.markdown .mnimg.s-f {
+  width: 100%;
+}
+.markdown .mnimg.a-l {
+  @apply float-left mr-5 mt-1 mb-2 ml-0;
+}
+.markdown .mnimg.a-r {
+  @apply float-right ml-5 mt-1 mb-2 mr-0;
+}
+.markdown .mnimg .cap {
+  @apply mt-1 block text-sm text-muted-foreground;
+}
+.markdown::after {
+  content: '';
+  display: block;
+  clear: both;
+}
+@media (max-width: 640px) {
+  .markdown .mnimg.s-s,
+  .markdown .mnimg.s-m {
+    width: 100%;
+  }
+  .markdown .mnimg.a-l,
+  .markdown .mnimg.a-r {
+    @apply float-none mx-auto my-4;
+  }
+}
+.markdown .video {
+  @apply relative my-4 aspect-video max-w-3xl;
+}
+.markdown .video iframe {
+  @apply absolute inset-0 h-full w-full rounded-lg border-0;
+}
+.markdown hr {
+  @apply border-border;
+}
+.markdown table {
+  @apply block w-full overflow-x-auto border-collapse text-sm;
+}
+.markdown th,
+.markdown td {
+  @apply border px-3 py-2 text-left align-top;
+}
+.markdown th {
+  @apply bg-muted font-semibold;
+}
+
+/* Fluid type and spacing. */
+@utility text-fluid-h1 {
+  font-size: clamp(2.15rem, 1.7rem + 1.6vw, 3.5rem);
+  line-height: 1.08;
+}
+@utility text-fluid-h2 {
+  font-size: clamp(1.85rem, 1.5rem + 1vw, 2.75rem);
+  line-height: 1.12;
+}
+@utility px-fluid {
+  padding-inline: clamp(1rem, 0.5rem + 2.2vw, 3rem);
+}
+@utility py-fluid {
+  padding-block: clamp(2rem, 1.4rem + 2.2vw, 4rem);
+}
+
+html[data-accent='emerald'] { --hue: 160; }
+html[data-accent='teal'] { --hue: 195; }
+html[data-accent='indigo'] { --hue: 277; }
+html[data-accent='rose'] { --hue: 10; }
+html[data-accent='amber'] { --hue: 65; }
+html[data-accent='emerald'] { --hue: 160; }
+
+/* Hover and focus effects, skipped for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  a, button { transition: color .18s, background-color .18s, border-color .18s, box-shadow .18s, transform .18s; }
+  button:not(:disabled):active { transform: scale(.97); }
+  [data-slot='avatar'] { transition: transform .25s, box-shadow .25s; }
+  .group:hover [data-slot='avatar'] { transform: scale(1.08) rotate(-2deg); box-shadow: 0 0 0 3px var(--ring); }
+  .markdown a:hover, a.underline:hover { text-decoration-thickness: 2px; }
+  [data-slot='button']:hover, [data-slot='badge']:hover { filter: brightness(1.06); }
+  header nav a:hover, header a:hover { transform: translateY(-1px); }
+}
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+/* Look: flat surfaces, one green accent, serif headings. */
+h1, h2, h3, .font-display { font-family: var(--font-display); font-optical-sizing: auto; letter-spacing: -0.012em; }
+h1 { font-weight: 600; }
+h2, h3 { font-weight: 600; }
+
+.hero { padding: clamp(0.5rem, 0.2rem + 1.5vw, 2rem) 0 clamp(1.25rem, 1rem + 1.5vw, 2.25rem); border-bottom: 1px solid var(--border); }
+.hero h1 { font-size: clamp(2.4rem, 1.9rem + 2vw, 3.9rem); line-height: 1.02; }
+.gradient-text { background: none; color: var(--foreground); width: auto; }
+
+.lift-card {
+  position: relative;
+  border-radius: 0.5rem;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+a:hover > .lift-card, .group:hover .lift-card { border-color: var(--primary); }
+@media (prefers-reduced-motion: no-preference) {
+  .card-grid .lift-card { transition: border-color 0.15s, background-color 0.15s; }
+  .card-grid .lift-card:hover { background-color: color-mix(in oklab, var(--card) 70%, var(--accent)); }
+}
+.card-grid > * { animation: none; }
+
+header[class*='sticky'] { background-color: color-mix(in oklab, var(--background) 92%, transparent); border-bottom: 1px solid var(--border); }
+[data-slot='tabs-list'], [data-slot='toggle-group'], [data-slot='input'], select { background-color: var(--card); }
+[data-slot='tabs-trigger'][data-state='active'] { background-color: var(--accent); }
+[data-slot='toggle-group-item'][data-state='on'] { background-color: var(--accent); color: var(--accent-foreground); }
+select option { background: var(--popover); color: var(--popover-foreground); }
+
+.banner { height: clamp(3.5rem, 2.5rem + 3vw, 6rem); background: var(--primary); opacity: 0.92; }
+.site-footer { border-top: 1px solid var(--border); background: transparent; }
+
+/* Card width in rem; slightly narrower past 2560px so wide screens gain columns. */
+.card-grid { --card-min: 16rem; }
+@media (min-width: 2560px) { .card-grid { --card-min: 18rem !important; } }
+
+.theming *, .theming *::before, .theming *::after { transition: none !important; }
+
+.skip-link { position: absolute; left: 0.75rem; top: -4rem; z-index: 50; padding: 0.5rem 0.9rem; border-radius: 0.4rem; background: var(--primary); color: var(--primary-foreground); font-weight: 600; }
+.skip-link:focus { top: 0.75rem; }
+
+/* Keep long names inside their card. */
+h1, h2, h3 { overflow-wrap: anywhere; }
+@media (max-width: 380px) { article h1 { font-size: 1.35rem; } }
+
+/* Printing: plain page, no site chrome. */
+@media print {
+  header, .site-footer, .skip-link, [data-slot='toggle-group'] { display: none !important; }
+  body { background: #fff; color: #000; }
+  .lift-card, .markdown pre { break-inside: avoid; }
+  a[href^='http']::after { content: ' (' attr(href) ')'; font-size: 0.8em; }
+}
+
+/* Person page: slim accent rule. */
+.banner { height: 0.375rem; opacity: 1; }
+/* Underline a card's name on hover and focus. */
+a:hover .lift-card h2, a:focus-visible .lift-card h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; text-decoration-color: var(--primary); }
+a:focus-visible > .lift-card { outline: 2px solid var(--ring); outline-offset: 2px; }
+/* Align dates and counts. */
+body { font-variant-numeric: tabular-nums; }
+::selection { background: color-mix(in oklab, var(--primary) 28%, transparent); }
+/* Reading width for long text. */
+.markdown, article p { max-width: 68ch; }
+
+/* Touch targets of at least 44px. */
+@media (pointer: coarse), (max-width: 1023px) {
+  header a, header button, .site-footer nav a, [data-slot='tabs-trigger'], [data-slot='toggle-group-item'], a[data-slot='button'], [data-slot='button'], select, input[type='search'], input[data-slot='input'] { min-height: 2.75rem; }
+  header a:first-child { min-width: 2.75rem; }
+  header nav a { display: inline-flex; align-items: center; }
+  header button[aria-label^='Switch'] { min-width: 2.75rem; }
+  [data-slot='tabs-list'] { height: auto; }
+  .site-footer nav a { display: inline-flex; align-items: center; padding-inline: 0.5rem; }
+}
