@@ -16,7 +16,7 @@ export function PersonDates({ person, className }: Props) {
       <span className="flex flex-wrap gap-x-3">
         {person.joined_on && <span>Joined {describeDate(person.joined_on, person.joined_precision)}</span>}
         {person.left_on && <span>Left {describeDate(person.left_on, person.left_precision)}</span>}
-        {tenure && <span suppressHydrationWarning>Moderator for {tenure}</span>}
+        {tenure && <span suppressHydrationWarning>{tenure}</span>}
       </span>
     </p>
   )
