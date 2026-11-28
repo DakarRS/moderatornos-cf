@@ -14,9 +14,13 @@ export function PersonDates({ person, className }: Props) {
     <p className={cn('flex items-center gap-1.5 text-muted-foreground', className)}>
       <CalendarDays className="size-3.5 shrink-0" aria-hidden />
       <span className="flex flex-wrap gap-x-3">
-        {person.joined_on && <span>Joined {describeDate(person.joined_on, person.joined_precision)}</span>}
+        {person.joined_on && (
+          <span suppressHydrationWarning>
+            Joined {describeDate(person.joined_on, person.joined_precision)}
+            {tenure && ` (${tenure})`}
+          </span>
+        )}
         {person.left_on && <span>Left {describeDate(person.left_on, person.left_precision)}</span>}
-        {tenure && <span suppressHydrationWarning>{tenure}</span>}
       </span>
     </p>
   )
